@@ -1,9 +1,0 @@
-from vkbottle.bot import Bot, Message
-
-bot = Bot(token="ВАШ_ТОКЕН")
-
-@bot.on.message(text="привет")
-async def hi_handler(message: Message):
-    await message.answer("Привет, это мой первый ВК бот! ")
-
-bot.run_forever()
