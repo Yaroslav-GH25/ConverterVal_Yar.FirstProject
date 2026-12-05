@@ -1,4 +1,4 @@
-/* --- Базовые настройки и шрифты --- */
+/* --- ГЃГ Г§Г®ГўГ»ГҐ Г­Г Г±ГІГ°Г®Г©ГЄГЁ ГЁ ГёГ°ГЁГґГІГ» --- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #0f0f0f; /* Очень темный фон страницы */
+    background-color: #0f0f0f; /* ГЋГ·ГҐГ­Гј ГІГҐГ¬Г­Г»Г© ГґГ®Г­ Г±ГІГ°Г Г­ГЁГ¶Г» */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -15,18 +15,18 @@ body {
     color: #ffffff;
 }
 
-/* --- Основная карточка --- */
+/* --- ГЋГ±Г­Г®ГўГ­Г Гї ГЄГ Г°ГІГ®Г·ГЄГ  --- */
 .converter-card {
-    background-color: #1e1e1e; /* Темно-серый фон карточки */
+    background-color: #1e1e1e; /* Г’ГҐГ¬Г­Г®-Г±ГҐГ°Г»Г© ГґГ®Г­ ГЄГ Г°ГІГ®Г·ГЄГЁ */
     padding: 24px;
     border-radius: 16px;
     width: 100%;
-    max-width: 640px; /* Ширина как на фото */
+    max-width: 640px; /* ГГЁГ°ГЁГ­Г  ГЄГ ГЄ Г­Г  ГґГ®ГІГ® */
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    border: 1px solid #2c2c2c; /* Легкая обводка */
+    border: 1px solid #2c2c2c; /* Г‹ГҐГЈГЄГ Гї Г®ГЎГўГ®Г¤ГЄГ  */
 }
 
-/* --- Блок с инпутами (сверху) --- */
+/* --- ГЃГ«Г®ГЄ Г± ГЁГ­ГЇГіГІГ Г¬ГЁ (Г±ГўГҐГ°ГµГі) --- */
 .input-group {
     display: flex;
     align-items: center;
@@ -35,13 +35,13 @@ body {
 }
 
 .input-box {
-    background-color: #2b2b2b; /* Серые плашки */
+    background-color: #2b2b2b; /* Г‘ГҐГ°Г»ГҐ ГЇГ«Г ГёГЄГЁ */
     border-radius: 12px;
     padding: 12px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex: 1; /* Занимает равное пространство */
+    flex: 1; /* Г‡Г Г­ГЁГ¬Г ГҐГІ Г°Г ГўГ­Г®ГҐ ГЇГ°Г®Г±ГІГ°Г Г­Г±ГІГўГ® */
     border: 1px solid #3a3a3a;
 }
 
@@ -55,14 +55,14 @@ body {
     outline: none;
 }
 
-/* Убираем стрелочки у числового поля */
+/* Г“ГЎГЁГ°Г ГҐГ¬ Г±ГІГ°ГҐГ«Г®Г·ГЄГЁ Гі Г·ГЁГ±Г«Г®ГўГ®ГЈГ® ГЇГ®Г«Гї */
 .input-box input::-webkit-outer-spin-button,
 .input-box input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
-/* Селектор валюты внутри плашки */
+/* Г‘ГҐГ«ГҐГЄГІГ®Г° ГўГ Г«ГѕГІГ» ГўГ­ГіГІГ°ГЁ ГЇГ«Г ГёГЄГЁ */
 .currency-selector {
     display: flex;
     align-items: center;
@@ -81,10 +81,10 @@ body {
     font-weight: 600;
     outline: none;
     cursor: pointer;
-    appearance: none; /* Убираем стандартную стрелку браузера */
+    appearance: none; /* Г“ГЎГЁГ°Г ГҐГ¬ Г±ГІГ Г­Г¤Г Г°ГІГ­ГіГѕ Г±ГІГ°ГҐГ«ГЄГі ГЎГ°Г ГіГ§ГҐГ°Г  */
     -webkit-appearance: none;
     padding-right: 16px; 
-    /* Рисуем свою маленькую стрелочку через background */
+    /* ГђГЁГ±ГіГҐГ¬ Г±ГўГ®Гѕ Г¬Г Г«ГҐГ­ГјГЄГіГѕ Г±ГІГ°ГҐГ«Г®Г·ГЄГі Г·ГҐГ°ГҐГ§ background */
     background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
     background-repeat: no-repeat;
     background-position: right center;
@@ -92,10 +92,10 @@ body {
 }
 
 .currency-selector select option {
-    background-color: #2b2b2b; /* Темный фон для выпадающего списка */
+    background-color: #2b2b2b; /* Г’ГҐГ¬Г­Г»Г© ГґГ®Г­ Г¤Г«Гї ГўГ»ГЇГ Г¤Г ГѕГ№ГҐГЈГ® Г±ГЇГЁГ±ГЄГ  */
 }
 
-/* Кнопка свапа (стрелочки в центре) */
+/* ГЉГ­Г®ГЇГЄГ  Г±ГўГ ГЇГ  (Г±ГІГ°ГҐГ«Г®Г·ГЄГЁ Гў Г¶ГҐГ­ГІГ°ГҐ) */
 .swap-btn {
     background: transparent;
     border: none;
@@ -114,14 +114,14 @@ body {
     color: #ffffff;
 }
 
-/* --- Информация о курсе --- */
+/* --- Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЄГіГ°Г±ГҐ --- */
 .rate-info {
     margin-bottom: 20px;
     font-size: 14px;
 }
 
 .rate-source {
-    color: #a0a0a0; /* Серый цвет */
+    color: #a0a0a0; /* Г‘ГҐГ°Г»Г© Г¶ГўГҐГІ */
     margin-bottom: 4px;
 }
 
@@ -134,13 +134,13 @@ body {
     gap: 8px;
 }
 
-/* Зеленый текст изменений */
+/* Г‡ГҐГ«ГҐГ­Г»Г© ГІГҐГЄГ±ГІ ГЁГ§Г¬ГҐГ­ГҐГ­ГЁГ© */
 .rate-change {
-    color: #26a65b; /* Тот самый зеленый */
+    color: #26a65b; /* Г’Г®ГІ Г±Г Г¬Г»Г© Г§ГҐГ«ГҐГ­Г»Г© */
     font-weight: 600;
 }
 
-/* --- Кнопки периодов --- */
+/* --- ГЉГ­Г®ГЇГЄГЁ ГЇГҐГ°ГЁГ®Г¤Г®Гў --- */
 .period-buttons {
     display: flex;
     gap: 8px;
@@ -148,7 +148,7 @@ body {
 }
 
 .period-btn {
-    background-color: #2b2b2b; /* Серый фон */
+    background-color: #2b2b2b; /* Г‘ГҐГ°Г»Г© ГґГ®Г­ */
     border: none;
     color: #a0a0a0;
     padding: 8px 16px;
@@ -165,10 +165,10 @@ body {
 
 .period-btn.active {
     background-color: #3a3a3a;
-    color: #ffffff; /* Активная кнопка - белый текст */
+    color: #ffffff; /* ГЂГЄГІГЁГўГ­Г Гї ГЄГ­Г®ГЇГЄГ  - ГЎГҐГ«Г»Г© ГІГҐГЄГ±ГІ */
 }
 
-/* --- Контейнер для графика --- */
+/* --- ГЉГ®Г­ГІГҐГ©Г­ГҐГ° Г¤Г«Гї ГЈГ°Г ГґГЁГЄГ  --- */
 .chart-container {
     position: relative;
     height: 200px;
