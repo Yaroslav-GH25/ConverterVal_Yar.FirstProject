@@ -1,5 +1,5 @@
 // ==========================================
-// 1. НАША "БАЗА ДАННЫХ" (Курсы к рублю)
+// 1. ГЌГЂГГЂ "ГЃГЂГ‡ГЂ Г„ГЂГЌГЌГ›Г•" (ГЉГіГ°Г±Г» ГЄ Г°ГіГЎГ«Гѕ)
 // ==========================================
 const ratesToRUB = {
     'RUB': 1.0000,
@@ -11,25 +11,25 @@ const ratesToRUB = {
     'CNY': 11.5000
 };
 
-// Названия валют для красивого текста
+// ГЌГ Г§ГўГ Г­ГЁГї ГўГ Г«ГѕГІ Г¤Г«Гї ГЄГ°Г Г±ГЁГўГ®ГЈГ® ГІГҐГЄГ±ГІГ 
 const currencyNames = {
-    'RUB': 'Российский рубль',
-    'USD': 'Доллар США',
-    'EUR': 'Евро',
-    'BYN': 'Белорусский рубль',
-    'KZT': 'Казахстанский тенге',
-    'GBP': 'Фунт стерлингов',
-    'CNY': 'Китайский юань'
+    'RUB': 'ГђГ®Г±Г±ГЁГ©Г±ГЄГЁГ© Г°ГіГЎГ«Гј',
+    'USD': 'Г„Г®Г«Г«Г Г° Г‘ГГЂ',
+    'EUR': 'Г…ГўГ°Г®',
+    'BYN': 'ГЃГҐГ«Г®Г°ГіГ±Г±ГЄГЁГ© Г°ГіГЎГ«Гј',
+    'KZT': 'ГЉГ Г§Г ГµГ±ГІГ Г­Г±ГЄГЁГ© ГІГҐГ­ГЈГҐ',
+    'GBP': 'Г”ГіГ­ГІ Г±ГІГҐГ°Г«ГЁГ­ГЈГ®Гў',
+    'CNY': 'ГЉГЁГІГ Г©Г±ГЄГЁГ© ГѕГ Г­Гј'
 };
 
-// Флаги (эмодзи)
+// Г”Г«Г ГЈГЁ (ГЅГ¬Г®Г¤Г§ГЁ)
 const currencyFlags = {
     'RUB': '????', 'USD': '????', 'EUR': '????', 
     'BYN': '????', 'KZT': '????', 'GBP': '????', 'CNY': '????'
 };
 
 // ==========================================
-// 2. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ ИЗ HTML
+// 2. ГЏГЋГ‹Г“Г—Г…ГЌГ€Г… ГќГ‹Г…ГЊГ…ГЌГ’ГЋГ‚ Г€Г‡ HTML
 // ==========================================
 const amountFrom = document.getElementById('amount-from');
 const amountTo = document.getElementById('amount-to');
@@ -42,12 +42,12 @@ const rateText = document.querySelector('.rate-text');
 const rateChangeSpan = document.querySelector('.rate-change');
 const periodBtns = document.querySelectorAll('.period-btn');
 
-let chartInstance = null; // Переменная для хранения графика
+let chartInstance = null; // ГЏГҐГ°ГҐГ¬ГҐГ­Г­Г Гї Г¤Г«Гї ГµГ°Г Г­ГҐГ­ГЁГї ГЈГ°Г ГґГЁГЄГ 
 
 // ==========================================
-// 3. ЗАПОЛНЕНИЕ СПИСКОВ ВАЛЮТ
+// 3. Г‡ГЂГЏГЋГ‹ГЌГ…ГЌГ€Г… Г‘ГЏГ€Г‘ГЉГЋГ‚ Г‚ГЂГ‹ГћГ’
 // ==========================================
-// Заполняем оба выпадающих списка всеми доступными валютами
+// Г‡Г ГЇГ®Г«Г­ГїГҐГ¬ Г®ГЎГ  ГўГ»ГЇГ Г¤Г ГѕГ№ГЁГµ Г±ГЇГЁГ±ГЄГ  ГўГ±ГҐГ¬ГЁ Г¤Г®Г±ГІГіГЇГ­Г»Г¬ГЁ ГўГ Г«ГѕГІГ Г¬ГЁ
 Object.keys(ratesToRUB).forEach(currency => {
     const option1 = new Option(currency, currency);
     const option2 = new Option(currency, currency);
@@ -55,72 +55,72 @@ Object.keys(ratesToRUB).forEach(currency => {
     currencyTo.add(option2);
 });
 
-// Устанавливаем значения по умолчанию (USD -> RUB)
+// Г“Г±ГІГ Г­Г ГўГ«ГЁГўГ ГҐГ¬ Г§Г­Г Г·ГҐГ­ГЁГї ГЇГ® ГіГ¬Г®Г«Г·Г Г­ГЁГѕ (USD -> RUB)
 currencyFrom.value = 'USD';
 currencyTo.value = 'RUB';
 flagFrom.textContent = currencyFlags['USD'];
 flagTo.textContent = currencyFlags['RUB'];
 
 // ==========================================
-// 4. ЛОГИКА КОНВЕРТАЦИИ И ОБНОВЛЕНИЯ UI
+// 4. Г‹ГЋГѓГ€ГЉГЂ ГЉГЋГЌГ‚Г…ГђГ’ГЂГ–Г€Г€ Г€ ГЋГЃГЌГЋГ‚Г‹Г…ГЌГ€Гџ UI
 // ==========================================
 function calculate() {
     const val = parseFloat(amountFrom.value) || 0;
     const from = currencyFrom.value;
     const to = currencyTo.value;
 
-    // Меняем флаги
+    // ГЊГҐГ­ГїГҐГ¬ ГґГ«Г ГЈГЁ
     flagFrom.textContent = currencyFlags[from];
     flagTo.textContent = currencyFlags[to];
 
-    // Считаем курс (Сколько валюты "to" дают за 1 единицу валюты "from")
+    // Г‘Г·ГЁГІГ ГҐГ¬ ГЄГіГ°Г± (Г‘ГЄГ®Г«ГјГЄГ® ГўГ Г«ГѕГІГ» "to" Г¤Г ГѕГІ Г§Г  1 ГҐГ¤ГЁГ­ГЁГ¶Гі ГўГ Г«ГѕГІГ» "from")
     const rateFromRub = ratesToRUB[from];
     const rateToRub = ratesToRUB[to];
-    const crossRate = rateFromRub / rateToRub; // Кросс-курс
+    const crossRate = rateFromRub / rateToRub; // ГЉГ°Г®Г±Г±-ГЄГіГ°Г±
 
-    // Итоговая сумма
+    // Г€ГІГ®ГЈГ®ГўГ Гї Г±ГіГ¬Г¬Г 
     const result = val * crossRate;
     amountTo.value = result.toFixed(2);
 
-    // Обновляем текст: "1 Доллар США = 83.38 Российского рубля"
+    // ГЋГЎГ­Г®ГўГ«ГїГҐГ¬ ГІГҐГЄГ±ГІ: "1 Г„Г®Г«Г«Г Г° Г‘ГГЂ = 83.38 ГђГ®Г±Г±ГЁГ©Г±ГЄГ®ГЈГ® Г°ГіГЎГ«Гї"
     const nameFrom = currencyNames[from];
     const nameTo = currencyNames[to];
     
-    // Форматируем красиво (с запятой)
+    // Г”Г®Г°Г¬Г ГІГЁГ°ГіГҐГ¬ ГЄГ°Г Г±ГЁГўГ® (Г± Г§Г ГЇГїГІГ®Г©)
     const formattedRate = crossRate.toFixed(4).replace('.', ',').replace(/,?0+$/, '');
     
-    rateText.innerHTML = `1 ${nameFrom} = ${formattedRate} ${nameTo} <span class="rate-change">^ 1,71 ? 2,09% за месяц</span>`;
+    rateText.innerHTML = `1 ${nameFrom} = ${formattedRate} ${nameTo} <span class="rate-change">^ 1,71 ? 2,09% Г§Г  Г¬ГҐГ±ГїГ¶</span>`;
 
-    // Обновляем график
+    // ГЋГЎГ­Г®ГўГ«ГїГҐГ¬ ГЈГ°Г ГґГЁГЄ
     updateChart(from, to);
 }
 
 // ==========================================
-// 5. ЛОГИКА ГРАФИКА (Симуляция данных)
+// 5. Г‹ГЋГѓГ€ГЉГЂ ГѓГђГЂГ”Г€ГЉГЂ (Г‘ГЁГ¬ГіГ«ГїГ¶ГЁГї Г¤Г Г­Г­Г»Гµ)
 // ==========================================
 function generateChartData(from, to, period) {
-    // Количество точек и подписи в зависимости от периода
+    // ГЉГ®Г«ГЁГ·ГҐГ±ГІГўГ® ГІГ®Г·ГҐГЄ ГЁ ГЇГ®Г¤ГЇГЁГ±ГЁ Гў Г§Г ГўГЁГ±ГЁГ¬Г®Г±ГІГЁ Г®ГІ ГЇГҐГ°ГЁГ®Г¤Г 
     let labels = [];
     let data = [];
     const baseRate = ratesToRUB[from] / ratesToRUB[to];
 
     if (period === 'month') {
-        labels = ['4 нояб', '11 нояб', '14 нояб', '21 нояб', '28 нояб', 'Сегодня'];
+        labels = ['4 Г­Г®ГїГЎ', '11 Г­Г®ГїГЎ', '14 Г­Г®ГїГЎ', '21 Г­Г®ГїГЎ', '28 Г­Г®ГїГЎ', 'Г‘ГҐГЈГ®Г¤Г­Гї'];
     } else if (period === 'year') {
-        labels = ['Дек', 'Март', 'Июнь', 'Сент', 'Дек'];
+        labels = ['Г„ГҐГЄ', 'ГЊГ Г°ГІ', 'Г€ГѕГ­Гј', 'Г‘ГҐГ­ГІ', 'Г„ГҐГЄ'];
     } else {
         labels = ['2020', '2021', '2022', '2023', '2024'];
     }
 
-    // Генерируем "фейковые" скачки графика для красоты
+    // ГѓГҐГ­ГҐГ°ГЁГ°ГіГҐГ¬ "ГґГҐГ©ГЄГ®ГўГ»ГҐ" Г±ГЄГ Г·ГЄГЁ ГЈГ°Г ГґГЁГЄГ  Г¤Г«Гї ГЄГ°Г Г±Г®ГІГ»
     let currentRate = baseRate;
     for (let i = 0; i < labels.length; i++) {
-        // Случайное колебание от -2% до +2%
+        // Г‘Г«ГіГ·Г Г©Г­Г®ГҐ ГЄГ®Г«ГҐГЎГ Г­ГЁГҐ Г®ГІ -2% Г¤Г® +2%
         const change = (Math.random() * 0.04) - 0.02; 
         currentRate = currentRate + (currentRate * change);
         data.push(currentRate);
     }
-    // Последняя точка - это наш текущий реальный курс
+    // ГЏГ®Г±Г«ГҐГ¤Г­ГїГї ГІГ®Г·ГЄГ  - ГЅГІГ® Г­Г Гё ГІГҐГЄГіГ№ГЁГ© Г°ГҐГ Г«ГјГ­Г»Г© ГЄГіГ°Г±
     data[data.length - 1] = baseRate; 
 
     return { labels, data };
@@ -128,56 +128,56 @@ function generateChartData(from, to, period) {
 
 function updateChart(from, to) {
     const activeBtn = document.querySelector('.period-btn.active');
-    const period = activeBtn ? activeBtn.textContent : 'Месяц';
+    const period = activeBtn ? activeBtn.textContent : 'ГЊГҐГ±ГїГ¶';
     
     const chartData = generateChartData(from, to, period);
     const ctx = document.getElementById('rate-chart').getContext('2d');
 
-    // Если график уже есть, удаляем его перед отрисовкой нового
+    // Г…Г±Г«ГЁ ГЈГ°Г ГґГЁГЄ ГіГ¦ГҐ ГҐГ±ГІГј, ГіГ¤Г Г«ГїГҐГ¬ ГҐГЈГ® ГЇГҐГ°ГҐГ¤ Г®ГІГ°ГЁГ±Г®ГўГЄГ®Г© Г­Г®ГўГ®ГЈГ®
     if (chartInstance) {
         chartInstance.destroy();
     }
 
-    // Создаем градиент для заливки под линией (как на фото)
+    // Г‘Г®Г§Г¤Г ГҐГ¬ ГЈГ°Г Г¤ГЁГҐГ­ГІ Г¤Г«Гї Г§Г Г«ГЁГўГЄГЁ ГЇГ®Г¤ Г«ГЁГ­ГЁГҐГ© (ГЄГ ГЄ Г­Г  ГґГ®ГІГ®)
     let gradient = ctx.createLinearGradient(0, 0, 0, 200);
-    gradient.addColorStop(0, 'rgba(38, 166, 91, 0.4)'); // Зеленый сверху
-    gradient.addColorStop(1, 'rgba(38, 166, 91, 0.0)'); // Прозрачный снизу
+    gradient.addColorStop(0, 'rgba(38, 166, 91, 0.4)'); // Г‡ГҐГ«ГҐГ­Г»Г© Г±ГўГҐГ°ГµГі
+    gradient.addColorStop(1, 'rgba(38, 166, 91, 0.0)'); // ГЏГ°Г®Г§Г°Г Г·Г­Г»Г© Г±Г­ГЁГ§Гі
 
-    // Рисуем новый график
+    // ГђГЁГ±ГіГҐГ¬ Г­Г®ГўГ»Г© ГЈГ°Г ГґГЁГЄ
     chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
             labels: chartData.labels,
             datasets: [{
                 data: chartData.data,
-                borderColor: '#26a65b', // Наш зеленый
+                borderColor: '#26a65b', // ГЌГ Гё Г§ГҐГ«ГҐГ­Г»Г©
                 borderWidth: 2,
                 backgroundColor: gradient,
                 fill: true,
-                pointRadius: 0, // Убираем точки на линии (как на фото)
+                pointRadius: 0, // Г“ГЎГЁГ°Г ГҐГ¬ ГІГ®Г·ГЄГЁ Г­Г  Г«ГЁГ­ГЁГЁ (ГЄГ ГЄ Г­Г  ГґГ®ГІГ®)
                 pointHoverRadius: 4,
-                tension: 0.2 // Легкое сглаживание
+                tension: 0.2 // Г‹ГҐГЈГЄГ®ГҐ Г±ГЈГ«Г Г¦ГЁГўГ Г­ГЁГҐ
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { display: false } // Убираем легенду
+                legend: { display: false } // Г“ГЎГЁГ°Г ГҐГ¬ Г«ГҐГЈГҐГ­Г¤Гі
             },
             scales: {
                 x: {
-                    grid: { display: false }, // Убираем вертикальные линии сетки
-                    ticks: { color: '#a0a0a0', font: { size: 11 } } // Серый текст
+                    grid: { display: false }, // Г“ГЎГЁГ°Г ГҐГ¬ ГўГҐГ°ГІГЁГЄГ Г«ГјГ­Г»ГҐ Г«ГЁГ­ГЁГЁ Г±ГҐГІГЄГЁ
+                    ticks: { color: '#a0a0a0', font: { size: 11 } } // Г‘ГҐГ°Г»Г© ГІГҐГЄГ±ГІ
                 },
                 y: {
-                    position: 'right', // Ось Y справа (как на фото)
-                    grid: { color: '#2c2c2c' }, // Темная сетка
+                    position: 'right', // ГЋГ±Гј Y Г±ГЇГ°Г ГўГ  (ГЄГ ГЄ Г­Г  ГґГ®ГІГ®)
+                    grid: { color: '#2c2c2c' }, // Г’ГҐГ¬Г­Г Гї Г±ГҐГІГЄГ 
                     ticks: { 
                         color: '#a0a0a0', 
                         font: { size: 11 },
                         callback: function(value) {
-                            // Форматируем числа на оси Y (оставляем 1-2 знака)
+                            // Г”Г®Г°Г¬Г ГІГЁГ°ГіГҐГ¬ Г·ГЁГ±Г«Г  Г­Г  Г®Г±ГЁ Y (Г®Г±ГІГ ГўГ«ГїГҐГ¬ 1-2 Г§Г­Г ГЄГ )
                             return value.toFixed(1);
                         }
                     }
@@ -188,17 +188,17 @@ function updateChart(from, to) {
 }
 
 // ==========================================
-// 6. ОБРАБОТЧИКИ СОБЫТИЙ
+// 6. ГЋГЃГђГЂГЃГЋГ’Г—Г€ГЉГ€ Г‘ГЋГЃГ›Г’Г€Г‰
 // ==========================================
 
-// Ввод суммы
+// Г‚ГўГ®Г¤ Г±ГіГ¬Г¬Г»
 amountFrom.addEventListener('input', calculate);
 
-// Смена валюты
+// Г‘Г¬ГҐГ­Г  ГўГ Г«ГѕГІГ»
 currencyFrom.addEventListener('change', calculate);
 currencyTo.addEventListener('change', calculate);
 
-// Кнопка Свап (стрелочки)
+// ГЉГ­Г®ГЇГЄГ  Г‘ГўГ ГЇ (Г±ГІГ°ГҐГ«Г®Г·ГЄГЁ)
 swapBtn.addEventListener('click', () => {
     const tempVal = currencyFrom.value;
     currencyFrom.value = currencyTo.value;
@@ -206,17 +206,17 @@ swapBtn.addEventListener('click', () => {
     calculate();
 });
 
-// Кнопки периодов (Месяц / Год / Все время)
+// ГЉГ­Г®ГЇГЄГЁ ГЇГҐГ°ГЁГ®Г¤Г®Гў (ГЊГҐГ±ГїГ¶ / ГѓГ®Г¤ / Г‚Г±ГҐ ГўГ°ГҐГ¬Гї)
 periodBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-        // Убираем класс active у всех, добавляем только кликнутому
+        // Г“ГЎГЁГ°Г ГҐГ¬ ГЄГ«Г Г±Г± active Гі ГўГ±ГҐГµ, Г¤Г®ГЎГ ГўГ«ГїГҐГ¬ ГІГ®Г«ГјГЄГ® ГЄГ«ГЁГЄГ­ГіГІГ®Г¬Гі
         periodBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         
-        // Перерисовываем график под новый период
+        // ГЏГҐГ°ГҐГ°ГЁГ±Г®ГўГ»ГўГ ГҐГ¬ ГЈГ°Г ГґГЁГЄ ГЇГ®Г¤ Г­Г®ГўГ»Г© ГЇГҐГ°ГЁГ®Г¤
         updateChart(currencyFrom.value, currencyTo.value);
     });
 });
 
-// Первый запуск при открытии страницы
+// ГЏГҐГ°ГўГ»Г© Г§Г ГЇГіГ±ГЄ ГЇГ°ГЁ Г®ГІГЄГ°Г»ГІГЁГЁ Г±ГІГ°Г Г­ГЁГ¶Г»
 calculate();
