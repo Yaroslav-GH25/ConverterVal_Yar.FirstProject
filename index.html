@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Конвертер валют</title>
-    <!-- Подключаем CSS (создадим на следующем шаге) -->
+    <title>ГЉГ®Г­ГўГҐГ°ГІГҐГ° ГўГ Г«ГѕГІ</title>
+    <!-- ГЏГ®Г¤ГЄГ«ГѕГ·Г ГҐГ¬ CSS (Г±Г®Г§Г¤Г Г¤ГЁГ¬ Г­Г  Г±Г«ГҐГ¤ГіГѕГ№ГҐГ¬ ГёГ ГЈГҐ) -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Основной контейнер карточки -->
+    <!-- ГЋГ±Г­Г®ГўГ­Г®Г© ГЄГ®Г­ГІГҐГ©Г­ГҐГ° ГЄГ Г°ГІГ®Г·ГЄГЁ -->
     <div class="converter-card">
         
-        <!-- Блок ввода: Слева "Отдаем", Справа "Получаем" -->
+        <!-- ГЃГ«Г®ГЄ ГўГўГ®Г¤Г : Г‘Г«ГҐГўГ  "ГЋГІГ¤Г ГҐГ¬", Г‘ГЇГ°Г ГўГ  "ГЏГ®Г«ГіГ·Г ГҐГ¬" -->
         <div class="input-group">
-            <!-- Левая плашка -->
+            <!-- Г‹ГҐГўГ Гї ГЇГ«Г ГёГЄГ  -->
             <div class="input-box">
                 <input type="number" id="amount-from" value="1" min="0" step="any">
                 <div class="currency-selector">
@@ -25,14 +25,14 @@
                 </div>
             </div>
 
-            <!-- Стрелочка перевода -->
-            <button class="swap-btn" title="Поменять валюты местами">
+            <!-- Г‘ГІГ°ГҐГ«Г®Г·ГЄГ  ГЇГҐГ°ГҐГўГ®Г¤Г  -->
+            <button class="swap-btn" title="ГЏГ®Г¬ГҐГ­ГїГІГј ГўГ Г«ГѕГІГ» Г¬ГҐГ±ГІГ Г¬ГЁ">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/>
                 </svg>
             </button>
 
-            <!-- Правая плашка -->
+            <!-- ГЏГ°Г ГўГ Гї ГЇГ«Г ГёГЄГ  -->
             <div class="input-box">
                 <input type="number" id="amount-to" value="83.38" readonly>
                 <div class="currency-selector">
@@ -44,34 +44,34 @@
             </div>
         </div>
 
-        <!-- Информация о курсе -->
+        <!-- Г€Г­ГґГ®Г°Г¬Г Г¶ГЁГї Г® ГЄГіГ°Г±ГҐ -->
         <div class="rate-info">
-            <div class="rate-source">ЦБ РФ</div>
+            <div class="rate-source">Г–ГЃ ГђГ”</div>
             <div class="rate-text">
-                1 Доллар США = 83,38 Российского рубля 
+                1 Г„Г®Г«Г«Г Г° Г‘ГГЂ = 83,38 ГђГ®Г±Г±ГЁГ©Г±ГЄГ®ГЈГ® Г°ГіГЎГ«Гї 
                 <span class="rate-change">
-                    ^ 1,71 ? 2,09% за месяц
+                    ^ 1,71 ? 2,09% Г§Г  Г¬ГҐГ±ГїГ¶
                 </span>
             </div>
         </div>
 
-        <!-- Кнопки периодов -->
+        <!-- ГЉГ­Г®ГЇГЄГЁ ГЇГҐГ°ГЁГ®Г¤Г®Гў -->
         <div class="period-buttons">
-            <button class="period-btn active">Месяц</button>
-            <button class="period-btn">Год</button>
-            <button class="period-btn">Всё время</button>
+            <button class="period-btn active">ГЊГҐГ±ГїГ¶</button>
+            <button class="period-btn">ГѓГ®Г¤</button>
+            <button class="period-btn">Г‚Г±Вё ГўГ°ГҐГ¬Гї</button>
         </div>
 
-        <!-- График (Сюда Chart.js вставит свой canvas) -->
+        <!-- ГѓГ°Г ГґГЁГЄ (Г‘ГѕГ¤Г  Chart.js ГўГ±ГІГ ГўГЁГІ Г±ГўГ®Г© canvas) -->
         <div class="chart-container">
             <canvas id="rate-chart"></canvas>
         </div>
 
     </div>
 
-    <!-- Подключаем библиотеку Chart.js для отрисовки графика -->
+    <!-- ГЏГ®Г¤ГЄГ«ГѕГ·Г ГҐГ¬ ГЎГЁГЎГ«ГЁГ®ГІГҐГЄГі Chart.js Г¤Г«Гї Г®ГІГ°ГЁГ±Г®ГўГЄГЁ ГЈГ°Г ГґГЁГЄГ  -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Подключаем наш JS (создадим на шаге 3) -->
+    <!-- ГЏГ®Г¤ГЄГ«ГѕГ·Г ГҐГ¬ Г­Г Гё JS (Г±Г®Г§Г¤Г Г¤ГЁГ¬ Г­Г  ГёГ ГЈГҐ 3) -->
     <script src="js/app.js"></script>
 </body>
 </html>
